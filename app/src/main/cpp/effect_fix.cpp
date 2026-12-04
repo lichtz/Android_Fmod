@@ -5,10 +5,12 @@
 #include "com_zero_licht_androidfmod_EffectUtils.h"
 #include <unistd.h>
 #include <android/log.h>
-#define  TYPE_NORMAL 0
+#define TYPE_NORMAL 0
 #define TYPE_LUOLI 1
-#define  TYPE_DASHU 2
-#define  TYPE_FUN 3
+#define TYPE_DASHU 2
+#define TYPE_FUN 3
+#define TYPE_ECHO 4
+#define TYPE_TREMOLO 5
 #define LOGI(...)  __android_log_print(ANDROID_LOG_INFO,"zyl",__VA_ARGS__)
 
 using namespace FMOD;
@@ -50,7 +52,7 @@ JNIEXPORT void JNICALL Java_com_zero_licht_androidfmod_EffectUtils_fix
                 frequency = frequency *1.6;
                 channel->setFrequency(frequency);
                 break;
-            case 4:
+            case TYPE_ECHO:
                 system->createDSPByType(FMOD_DSP_TYPE_ECHO,&dsp);
                 dsp->setParameterFloat(FMOD_DSP_ECHO_DELAY,300);
                 dsp->setParameterFloat(FMOD_DSP_ECHO_FEEDBACK,20);
@@ -58,7 +60,7 @@ JNIEXPORT void JNICALL Java_com_zero_licht_androidfmod_EffectUtils_fix
                 channel->addDSP(0,dsp);
 
                 break;
-            case 5:
+            case TYPE_TREMOLO:
                 system->createDSPByType(FMOD_DSP_TYPE_TREMOLO,&dsp);
                 dsp->setParameterFloat(FMOD_DSP_TREMOLO_SKEW,1);
                 system->playSound(sound1,0, false,&channel);
