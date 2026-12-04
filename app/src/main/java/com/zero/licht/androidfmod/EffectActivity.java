@@ -1,45 +1,47 @@
 package com.zero.licht.androidfmod;
 
 import android.app.Activity;
-import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 
 import org.fmod.FMOD;
 
-import static android.content.ContentValues.TAG;
-
 public class EffectActivity extends Activity {
+
+    private EffectBean normal;
+    private EffectBean luoli;
+    private EffectBean dashu;
+    private EffectBean fun;
+    private EffectBean echo;
+    private EffectBean tremolo;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_effect);
         FMOD.init(this);
+        initEffectBeans();
     }
 
-    static
-    {
-    	/*
-    	 * To simplify our examples we try to load all possible FMOD
-    	 * libraries, the Android.mk will copy in the correct ones
-    	 * for each example. For real products you would just load
-    	 * 'fmod' and if you use the FMOD Studio tool you would also
-    	 * load 'fmodstudio'.
-    	 */
+    private void initEffectBeans() {
+        normal = EffectUtils.create(EffectUtils.TYPE_NORMAL, "原声");
+        luoli = EffectUtils.create(EffectUtils.TYPE_LUOLI, "萝莉");
+        dashu = EffectUtils.create(EffectUtils.TYPE_DASHU, "大叔");
+        fun = EffectUtils.create(EffectUtils.TYPE_FUN, "搞怪");
+        echo = EffectUtils.create(EffectUtils.TYPE_ECHO, "空灵");
+        tremolo = EffectUtils.create(EffectUtils.TYPE_TREMOLO, "惊悚");
+    }
 
-
+    static {
         // Try logging libraries...
-        try { System.loadLibrary("fmodL");
-        }
-        catch (UnsatisfiedLinkError e) { }
+        try {
+            System.loadLibrary("fmodL");
+        } catch (UnsatisfiedLinkError e) { }
         // Try release libraries...
-        try { System.loadLibrary("fmod");
-        }
-        catch (UnsatisfiedLinkError e) { }
+        try {
+            System.loadLibrary("fmod");
+        } catch (UnsatisfiedLinkError e) { }
 
-//    	System.loadLibrary("stlport_shared");
         System.loadLibrary("w-voice");
     }
 
@@ -50,33 +52,26 @@ public class EffectActivity extends Activity {
     }
 
     public void mFix(View view) {
-//        file:///android_asset/
-        String path = "file:///android_asset/wave.mp3";
-        EffectUtils.fix(path,EffectUtils.TYPE_NORMAL);
+        normal.play();
     }
 
     public void mL(View view) {
-        String path = "file:///android_asset/wave.mp3";
-        EffectUtils.fix(path,EffectUtils.TYPE_LUOLI);
+        luoli.play();
     }
 
     public void ds(View view) {
-        String path = "file:///android_asset/wave.mp3";
-        EffectUtils.fix(path,EffectUtils.TYPE_DASHU);
+        dashu.play();
     }
 
     public void fun(View view) {
-        String path = "file:///android_asset/wave.mp3";
-        EffectUtils.fix(path,3);
+        fun.play();
     }
 
     public void ECHO(View view) {
-        String path = "file:///android_asset/wave.mp3";
-        EffectUtils.fix(path,4);
+        echo.play();
     }
 
     public void sc(View view) {
-        String path = "file:///android_asset/wave.mp3";
-        EffectUtils.fix(path,5);
+        tremolo.play();
     }
 }
